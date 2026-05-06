@@ -1,0 +1,887 @@
+/* =========================================================
+   Assignment 1 Personal Website
+   External CSS file for all pages
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    color: #f5f5f5;
+    font-family: Georgia, "Times New Roman", serif;
+    background-color: #111;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* Main page frame */
+.hero-page {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+.home-hero
+{background-image: url("../images/IMG_7794.jpg");}
+
+.about-hero {
+    background-image: url("../images/IMG_7793.jpg");
+}
+
+.story-hero {
+    background-image: url("../images/story-fallback.png");
+}
+
+.contact-hero {
+    background-image: url("../images/contact-fallback.png");
+}
+
+.overlay,
+.story-overlay,
+.contact-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.overlay {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.dark-left {
+    background: linear-gradient(90deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.65) 30%, rgba(0,0,0,0.45) 60%, rgba(0,0,0,0.82) 100%);
+}
+
+.story-overlay {
+    background: rgba(96, 96, 96, 0.82);
+}
+
+.contact-overlay {
+    background: linear-gradient(90deg, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.88) 55%, rgba(96,96,96,0.80) 100%);
+}
+
+.bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* Home icon */
+.home-icon {
+    position: absolute;
+    top: 34px;
+    left: 50px;
+    z-index: 5;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 54px;
+    line-height: 1;
+    font-family: Arial bold, sans-serif;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.home-icon:hover {
+    transform: scale(1.08);
+    color: #eaff91;
+}
+
+/* Navigation menu for About, Story and Contact pages */
+.top-menu {
+    position: absolute;
+    top: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+
+.top-menu a {
+    min-width: 145px;
+    padding: 8px 24px;
+    border-radius: 999px;
+    background: #e7e7e7;
+    color: #111;
+    text-align: center;
+    text-decoration: none;
+    font-size: 24px;
+    box-shadow: 13px 17px 12px rgba(0, 0, 0, 0.35);
+    transition: 0.2s ease;
+}
+
+.top-menu a:hover,
+.top-menu a.active {
+    background: #eaff91;
+    transform: translateY(-3px);
+}
+
+/* ---------------- Home Page ---------------- */
+.home-content {
+    position: relative;
+    z-index: 3;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 58px;
+    padding: 80px 70px;
+}
+
+.profile-circle {
+    width: 420px;
+    height: 520px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex: 0 0 auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+.profile-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.home-text {
+    max-width: 800px;
+    text-align: center;
+}
+
+.home-text h1,
+.about-text h1,
+.story-content h1,
+.contact-text h1 {
+    font-family: Impact, "Arial Black", sans-serif;
+    letter-spacing: 2px;
+    color: #efefef;
+    text-shadow: 4px 4px 0 rgba(0,0,0,0.25);
+}
+
+.home-text h1 {
+    font-size: clamp(52px, 7vw, 118px);
+    line-height: 0.92;
+}
+
+.role {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 20px;
+    font-size: clamp(24px, 2.2vw, 38px);
+    background: rgba(0,0,0,0.38);
+}
+
+.home-menu {
+    margin-top: 34px;
+    display: grid;
+    gap: 22px;
+    justify-content: center;
+}
+
+.home-menu a {
+    color: #f2f2f2;
+    font-size: 28px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.home-menu a:hover {
+    color: #eaff91;
+    transform: scale(1.06);
+}
+
+/* ---------------- About Page ---------------- */
+.about-content {
+    position: relative;
+    z-index: 3;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    align-items: end;
+    gap: 30px;
+    padding: 130px 90px 0;
+}
+
+.person-cutout {
+    align-self: end;
+    justify-self: center;
+    max-width: 470px;
+}
+
+.person-cutout img {
+    width: 100%;
+    max-height: 670px;
+    object-fit: contain;
+}
+
+.about-text {
+    align-self: center;
+    max-width: 760px;
+    margin-inline: auto;
+    text-align: center;
+    color: #e9e9e9;
+}
+
+.about-text h1 {
+    margin-bottom: 22px;
+    font-size: clamp(42px, 4vw, 70px);
+}
+
+.about-text p {
+    margin-bottom: 28px;
+    font-size: clamp(17px, 1.45vw, 24px);
+    line-height: 1.18;
+    font-weight: 700;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.70);
+}
+
+/* ---------------- Story Page ---------------- */
+.story-section {
+    position: relative;
+    z-index: 3;
+    min-height: 100vh;
+    padding: 155px clamp(24px, 6vw, 90px) 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+}
+
+.story-title {
+    position: static;
+    align-self: flex-start;
+    font-size: clamp(38px, 4vw, 60px);
+    color: white;
+    text-shadow: 3px 3px 5px rgba(0,0,0,0.5);
+    margin-bottom: 8px;
+}
+
+.bubble {
+    position: relative;
+    width: min(600px, 100%);
+    background: rgba(35, 35, 35, 1);
+    color: #ffffff;
+    padding: clamp(22px, 3vw, 35px) clamp(24px, 4vw, 45px);
+    border-radius: clamp(28px, 6vw, 90px);
+    text-align: center;
+    font-size: clamp(16px, 1.4vw, 20px);
+    line-height: 1.45;
+    box-sizing: border-box;
+}
+
+/* Bubble arrangement desktop */
+.bubble-1,
+.bubble-3 {
+    align-self: flex-start;
+}
+
+.bubble-2 {
+    align-self: flex-end;
+}
+
+/* Bubble tail kiri */
+.bubble-1::after,
+.bubble-3::after {
+    content: "";
+    position: absolute;
+    left: -55px;
+    bottom: 0;
+    width: 110px;
+    height: 60px;
+    background: rgba(35, 35, 35, 1);
+    clip-path: polygon(100% 0, 0 100%, 100% 100%);
+}
+
+/* Bubble tail kanan */
+.bubble-2::after {
+    content: "";
+    position: absolute;
+    right: -55px;
+    bottom: 0;
+    width: 110px;
+    height: 60px;
+    background: rgba(35, 35, 35, 1);
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+/* ---------------- Contact Page ---------------- */
+.contact-content {
+    position: relative;
+    z-index: 3;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    align-items: end;
+    gap: 60px;
+    padding: 150px 110px 0;
+}
+
+.contact-photo {
+    justify-self: center;
+    max-width: 520px;
+}
+
+.contact-photo img {
+    width: 100%;
+    max-height: 640px;
+    object-fit: contain;
+}
+
+.contact-text {
+    align-self: center;
+    max-width: 760px;
+    text-align: center;
+}
+
+.contact-text h1 {
+    margin-bottom: 42px;
+    font-size: clamp(48px, 4vw, 66px);
+}
+
+.contact-text > p {
+    margin-bottom: 35px;
+    font-size: clamp(16px, 1.35vw, 21px);
+    line-height: 1.25;
+}
+
+.contact-list {
+    display: grid;
+    gap: 22px;
+    width: fit-content;
+    margin: 0 auto 32px;
+    text-align: left;
+}
+
+.contact-item {
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    align-items: center;
+    gap: 18px;
+}
+
+.contact-icon {
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    border: 5px solid #ffffff;
+    border-radius: 50%;
+    font-size: 32px;
+    color: #ffffff;
+}
+
+.contact-item h2 {
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.contact-item p {
+    font-size: 18px;
+}
+
+.booking-note {
+    max-width: 720px;
+    margin-inline: auto;
+}
+
+/* ---------------- Layout Responsive ---------------- */
+body {
+    overflow-x: hidden;
+}
+
+a,
+p,
+h1,
+h2 {
+    overflow-wrap: break-word;
+}
+
+.hero-page {
+    min-height: 100svh;
+}
+
+/* ---------- Tablet / Small Laptop ---------- */
+@media (max-width: 1200px) {
+    .home-content {
+        gap: 42px;
+        padding: 100px 50px;
+    }
+
+    .profile-circle {
+        width: 360px;
+        height: 450px;
+    }
+
+    .about-content {
+        grid-template-columns: 40% 1fr;
+        gap: 24px;
+        padding: 130px 55px 0;
+    }
+
+    .person-cutout {
+        max-width: 390px;
+    }
+
+    .contact-content {
+        grid-template-columns: 40% 1fr;
+        gap: 35px;
+        padding: 140px 60px 0;
+    }
+
+    .contact-photo {
+        max-width: 420px;
+    }
+
+    .top-menu a {
+        min-width: 125px;
+        font-size: 21px;
+        padding: 8px 18px;
+    }
+}
+
+
+/* ---------- Tablet Portrait ---------- */
+@media (max-width: 900px) {
+    .hero-page {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .home-icon {
+        top: 24px;
+        left: 28px;
+        font-size: 44px;
+    }
+
+    .top-menu {
+        top: 34px;
+        width: calc(100% - 120px);
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .top-menu a {
+        min-width: 105px;
+        font-size: 18px;
+        padding: 7px 15px;
+        box-shadow: 8px 10px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Home */
+    .home-content {
+        min-height: 100svh;
+        flex-direction: column;
+        gap: 30px;
+        padding: 115px 32px 55px;
+        text-align: center;
+    }
+
+    .profile-circle {
+        width: min(310px, 75vw);
+        height: min(390px, 90vw);
+    }
+
+    .home-text {
+        max-width: 100%;
+    }
+
+    .home-text h1 {
+        line-height: 0.95;
+    }
+
+    .role {
+        font-size: 24px;
+    }
+
+    .home-menu {
+        margin-top: 26px;
+        gap: 18px;
+    }
+
+    .home-menu a {
+        font-size: 24px;
+    }
+
+    /* About */
+    .about-content {
+        min-height: 100svh;
+        grid-template-columns: 1fr;
+        align-items: center;
+        gap: 25px;
+        padding: 135px 32px 45px;
+    }
+
+    .about-text {
+        order: -1;
+        max-width: 100%;
+    }
+
+    .about-text h1 {
+        margin-bottom: 18px;
+        font-size: clamp(38px, 8vw, 58px);
+    }
+
+    .about-text p {
+        font-size: 18px;
+        line-height: 1.35;
+        margin-bottom: 20px;
+    }
+
+    .person-cutout {
+        max-width: 310px;
+    }
+
+    .person-cutout img {
+        max-height: 430px;
+    }
+
+    /* Story */
+    .story-section {
+        min-height: 100svh;
+        padding: 135px 32px 55px;
+        gap: 24px;
+    }
+
+    .story-title {
+        align-self: center;
+        text-align: center;
+        font-size: clamp(38px, 8vw, 52px);
+        margin-bottom: 4px;
+    }
+
+    .bubble,
+    .bubble-1,
+    .bubble-2,
+    .bubble-3 {
+        width: 100%;
+        max-width: 650px;
+        align-self: center;
+    }
+
+    .bubble {
+        padding: 26px 25px;
+        border-radius: 35px;
+        font-size: 16.5px;
+        line-height: 1.5;
+    }
+
+    .bubble::after {
+        display: none;
+    }
+
+    /* Contact */
+    .contact-content {
+        min-height: 100svh;
+        grid-template-columns: 1fr;
+        align-items: center;
+        gap: 28px;
+        padding: 135px 32px 45px;
+    }
+
+    .contact-text {
+        order: -1;
+        max-width: 100%;
+    }
+
+    .contact-text h1 {
+        margin-bottom: 24px;
+        font-size: clamp(40px, 8vw, 58px);
+    }
+
+    .contact-text > p {
+        font-size: 17px;
+        line-height: 1.45;
+        margin-bottom: 26px;
+    }
+
+    .contact-list {
+        width: 100%;
+        max-width: 520px;
+        gap: 18px;
+        margin-bottom: 28px;
+    }
+
+    .contact-item {
+        grid-template-columns: 58px minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .contact-icon {
+        width: 48px;
+        height: 48px;
+        border-width: 4px;
+        font-size: 24px;
+    }
+
+    .contact-item h2 {
+        font-size: 18px;
+    }
+
+    .contact-item p {
+        font-size: 16px;
+        word-break: break-word;
+    }
+
+    .contact-photo {
+        max-width: 310px;
+    }
+
+    .contact-photo img {
+        max-height: 420px;
+    }
+}
+
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+    .home-icon {
+        top: 18px;
+        left: 18px;
+        font-size: 38px;
+    }
+
+    .top-menu {
+        top: 82px;
+        left: 50%;
+        width: calc(100% - 28px);
+        transform: translateX(-50%);
+        gap: 9px;
+    }
+
+    .top-menu a {
+        flex: 1 1 95px;
+        min-width: 0;
+        max-width: 130px;
+        font-size: 15.5px;
+        padding: 7px 10px;
+        box-shadow: 5px 7px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Home */
+    .home-content {
+        padding: 90px 20px 42px;
+        gap: 24px;
+    }
+
+    .profile-circle {
+        width: min(260px, 78vw);
+        height: min(330px, 98vw);
+    }
+
+    .home-text h1 {
+        font-size: clamp(46px, 15vw, 72px);
+        letter-spacing: 1px;
+    }
+
+    .role {
+        margin-top: 8px;
+        padding: 6px 14px;
+        font-size: 20px;
+    }
+
+    .home-menu {
+        margin-top: 24px;
+        gap: 15px;
+    }
+
+    .home-menu a {
+        font-size: 22px;
+    }
+
+    /* About */
+    .about-content {
+        padding: 155px 20px 38px;
+        gap: 22px;
+    }
+
+    .about-text h1 {
+        font-size: 40px;
+        margin-bottom: 16px;
+        letter-spacing: 1px;
+    }
+
+    .about-text p {
+        font-size: 16px;
+        line-height: 1.45;
+        margin-bottom: 18px;
+    }
+
+    .person-cutout {
+        max-width: 250px;
+    }
+
+    .person-cutout img {
+        max-height: 350px;
+    }
+
+    /* Story */
+    .story-section {
+        padding: 155px 18px 42px;
+        gap: 20px;
+    }
+
+    .story-title {
+        font-size: 38px;
+        letter-spacing: 1px;
+    }
+
+    .bubble {
+        padding: 22px 18px;
+        border-radius: 28px;
+        font-size: 15.5px;
+        line-height: 1.5;
+    }
+
+    /* Contact */
+    .contact-content {
+        padding: 155px 20px 38px;
+        gap: 22px;
+    }
+
+    .contact-text h1 {
+        font-size: 40px;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+    }
+
+    .contact-text > p {
+        font-size: 16px;
+        line-height: 1.45;
+        margin-bottom: 24px;
+    }
+
+    .contact-list {
+        gap: 16px;
+    }
+
+    .contact-item {
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .contact-icon {
+        width: 42px;
+        height: 42px;
+        border-width: 3px;
+        font-size: 21px;
+    }
+
+    .contact-item h2 {
+        font-size: 16px;
+    }
+
+    .contact-item p {
+        font-size: 14.5px;
+        line-height: 1.35;
+    }
+
+    .booking-note {
+        max-width: 100%;
+    }
+
+    .contact-photo {
+        max-width: 250px;
+    }
+
+    .contact-photo img {
+        max-height: 350px;
+    }
+}
+
+
+/* ---------- Very Small Phone ---------- */
+@media (max-width: 380px) {
+    .top-menu {
+        top: 76px;
+        gap: 7px;
+    }
+
+    .top-menu a {
+        flex: 1 1 85px;
+        font-size: 14px;
+        padding: 6px 8px;
+    }
+
+    .home-content {
+        padding: 88px 16px 35px;
+    }
+
+    .profile-circle {
+        width: 225px;
+        height: 290px;
+    }
+
+    .home-text h1 {
+        font-size: 42px;
+    }
+
+    .role {
+        font-size: 18px;
+    }
+
+    .home-menu a {
+        font-size: 20px;
+    }
+
+    .about-content,
+    .story-section,
+    .contact-content {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .about-text h1,
+    .story-title,
+    .contact-text h1 {
+        font-size: 34px;
+    }
+
+    .about-text p,
+    .contact-text > p {
+        font-size: 15px;
+    }
+
+    .bubble {
+        padding: 20px 16px;
+        border-radius: 24px;
+        font-size: 15px;
+    }
+
+    .person-cutout,
+    .contact-photo {
+        max-width: 220px;
+    }
+
+    .contact-item {
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .contact-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+    }
+
+    .contact-item p {
+        font-size: 14px;
+    }
+}
